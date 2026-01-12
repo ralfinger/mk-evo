@@ -29,4 +29,23 @@ class TemperatureControllerTest {
         ResponseEntity<BigDecimal> resp = controller.celsiusToFahrenheit(new BigDecimal("36.6"));
         assertEquals(0, new BigDecimal("97.88").compareTo(resp.getBody()));
     }
+
+    @Test
+    void convertsFahrenheitToCelsiusIntegerValues() {
+        ResponseEntity<BigDecimal> resp = controller.fahrenheitToCelsius(new BigDecimal("212"));
+        assertNotNull(resp.getBody());
+        assertEquals(0, new BigDecimal("100").compareTo(resp.getBody()));
+    }
+
+    @Test
+    void convertsFahrenheitToCelsiusNegativeValue() {
+        ResponseEntity<BigDecimal> resp = controller.fahrenheitToCelsius(new BigDecimal("-40"));
+        assertEquals(0, new BigDecimal("-40").compareTo(resp.getBody()));
+    }
+
+    @Test
+    void convertsFahrenheitToCelsiusDecimalValue() {
+        ResponseEntity<BigDecimal> resp = controller.fahrenheitToCelsius(new BigDecimal("98.6"));
+        assertEquals(0, new BigDecimal("37").compareTo(resp.getBody()));
+    }
 }

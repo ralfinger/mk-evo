@@ -1,0 +1,150 @@
+openapi: 3.0.1
+info:
+  title: AI Learning API
+  version: "1.0"
+  description: Documentation for AI Learning Temperature Conversion API
+servers:
+  - url: http://localhost:8080
+    description: Local server
+tags:
+  - name: Length
+    description: Length conversion endpoints
+  - name: Temperature
+    description: Temperature conversion endpoints
+paths:
+  /api/cm-to-inches:
+    get:
+      tags:
+        - Length
+      summary: Convert Centimeters to Inches
+      description: Converts a length value from Centimeters to Inches using BigDecimal precision
+      operationId: cmToInches
+      parameters:
+        - name: cm
+          in: query
+          description: Length in Centimeters
+          required: true
+          schema:
+            type: number
+            format: decimal
+            example: 25.4
+      responses:
+        "200":
+          description: Successfully converted to Inches
+          content:
+            text/plain:
+              schema:
+                type: string
+                format: decimal
+                example: "10"
+        "400":
+          description: Missing or invalid cm parameter
+          content:
+            application/json:
+              schema:
+                type: object
+                description: Error response
+                example:
+                  error: Missing required parameter 'cm'
+  /api/inches-to-cm:
+    get:
+      tags:
+        - Length
+      summary: Convert Inches to Centimeters
+      description: Converts a length value from Inches to Centimeters using BigDecimal precision
+      operationId: inchesToCm
+      parameters:
+        - name: inches
+          in: query
+          description: Length in Inches
+          required: true
+          schema:
+            type: number
+            format: decimal
+            example: 10
+      responses:
+        "200":
+          description: Successfully converted to Centimeters
+          content:
+            text/plain:
+              schema:
+                type: string
+                format: decimal
+                example: "25.4"
+        "400":
+          description: Missing or invalid inches parameter
+          content:
+            application/json:
+              schema:
+                type: object
+                description: Error response
+                example:
+                  error: Missing required parameter 'inches'
+  /api/celsius-to-fahrenheit:
+    get:
+      tags:
+        - Temperature
+      summary: Convert Celsius to Fahrenheit
+      description: Converts a temperature value from Celsius to Fahrenheit using BigDecimal precision
+      operationId: celsiusToFahrenheit
+      parameters:
+        - name: celsius
+          in: query
+          description: Temperature in degrees Celsius
+          required: true
+          schema:
+            type: number
+            format: decimal
+            example: 36.6
+      responses:
+        "200":
+          description: Successfully converted to Fahrenheit
+          content:
+            text/plain:
+              schema:
+                type: string
+                format: decimal
+                example: "212"
+        "400":
+          description: Missing or invalid celsius parameter
+          content:
+            application/json:
+              schema:
+                type: object
+                description: Error response
+                example:
+                  error: Missing required parameter 'celsius'
+  /api/fahrenheit-to-celsius:
+    get:
+      tags:
+        - Temperature
+      summary: Convert Fahrenheit to Celsius
+      description: Converts a temperature value from Fahrenheit to Celsius using BigDecimal precision
+      operationId: fahrenheitToCelsius
+      parameters:
+        - name: fahrenheit
+          in: query
+          description: Temperature in degrees Fahrenheit
+          required: true
+          schema:
+            type: number
+            format: decimal
+            example: 212
+      responses:
+        "200":
+          description: Successfully converted to Celsius
+          content:
+            text/plain:
+              schema:
+                type: string
+                format: decimal
+                example: "100"
+        "400":
+          description: Missing or invalid fahrenheit parameter
+          content:
+            application/json:
+              schema:
+                type: object
+                description: Error response
+                example:
+                  error: Missing required parameter 'fahrenheit'
